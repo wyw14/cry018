@@ -89,21 +89,7 @@ func (s *CommunityService) TransferOwnership(ctx context.Context, actorID, commu
 	if err := domain.ValidateTransfer(owner, target); err != nil {
 		return err
 	}
-	community, err := s.repo.CommunityByID(ctx, communityID)
-	if err != nil {
-		return err
-	}
-	community.OwnerID = targetID
-	community.UpdatedAt = s.clock.Now()
-	if err := s.repo.UpdateCommunity(ctx, community); err != nil {
-		return err
-	}
-	owner.Role = domain.RoleAdmin
-	if err := s.repo.UpsertMembership(ctx, owner); err != nil {
-		return err
-	}
-	target.Role = domain.RoleOwner
-	if err := s.repo.UpsertMembership(ctx, target); err != nil {
+	if err := s.repo.TransferOwnership(ctx, communityID, actorID, targetID); err != nil {
 		return err
 	}
 	now := s.clock.Now()
