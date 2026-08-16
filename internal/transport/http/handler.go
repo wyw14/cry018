@@ -169,7 +169,7 @@ func (h *Handler) CreateRepair(c *gin.Context) {
 		writeError(c, err)
 		return
 	}
-	repair, err := h.Repairs.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("Idempotency-Key"), application.CreateRepairInput{CommunityID: c.Param("communityID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
+	repair, err := h.Repairs.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("X-Request-ID"), application.CreateRepairInput{CommunityID: c.Param("communityID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
 	if err != nil {
 		writeError(c, err)
 		return
