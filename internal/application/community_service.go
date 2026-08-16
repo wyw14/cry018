@@ -48,10 +48,11 @@ func (s *CommunityService) Invite(ctx context.Context, actorID, communityID, ema
 	}
 	now := s.clock.Now()
 	invite := domain.Invitation{ID: s.ids.New(), CommunityID: communityID, Email: strings.ToLower(strings.TrimSpace(email)), Role: role, InvitedBy: actorID, Status: domain.InvitationPending, ExpiresAt: now.Add(72 * time.Hour), CreatedAt: now}
-	if err := s.repo.CreateInvitation(ctx, invite); err != nil {
+	background := context.Background()
+	if err := s.repo.CreateInvitation(background, invite); err != nil {
 		return domain.Invitation{}, err
 	}
-	if err := s.repo.AppendAudit(ctx, domain.AuditEvent{ID: s.ids.New(), ActorID: actorID, CommunityID: communityID, Action: "member.invite", TargetType: "invitation", TargetID: invite.ID, RequestID: meta.RequestID, CreatedAt: now}); err != nil {
+	if err := s.repo.AppendAudit(background, domain.AuditEvent{ID: s.ids.New(), ActorID: actorID, CommunityID: communityID, Action: "member.invite", TargetType: "invitation", TargetID: invite.ID, RequestID: meta.RequestID, CreatedAt: now}); err != nil {
 		return domain.Invitation{}, err
 	}
 	return invite, nil
