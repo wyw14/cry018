@@ -54,7 +54,7 @@ func (s *AdminService) PlatformStats(ctx context.Context, actorID string, now ti
 			continue
 		}
 		for _, repair := range repairs {
-			if repair.DeletedAt != nil {
+			if repair.Visibility == domain.VisibilityPrivate || repair.DeletedAt != nil {
 				stats.PrivateHidden++
 				continue
 			}

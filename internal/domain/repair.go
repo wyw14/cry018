@@ -81,7 +81,7 @@ func CanViewRepair(actor User, repair Repair, member *Membership) bool {
 	case VisibilityCommunity:
 		return member != nil && member.Status == MembershipActive
 	case VisibilityPrivate:
-		return member != nil && member.Status == MembershipActive
+		return false
 	default:
 		return false
 	}

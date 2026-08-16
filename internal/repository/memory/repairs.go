@@ -54,7 +54,7 @@ func (s *Store) ListRepairs(ctx context.Context, communityID string) ([]domain.R
 	defer s.mu.RUnlock()
 	items := make([]domain.Repair, 0, len(s.repairs))
 	for _, repair := range s.repairs {
-		if repair.CommunityID == communityID {
+		if repair.CommunityID == communityID && repair.DeletedAt == nil {
 			items = append(items, cloneRepair(repair))
 		}
 	}
